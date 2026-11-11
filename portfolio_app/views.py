@@ -1,11 +1,20 @@
 from django.shortcuts import render, get_object_or_404
+from django.urls import reverse_lazy
 from django.views.generic import ListView, DetailView
+from django.views.generic.edit import CreateView
 from .models import Portfolio, Student, Project
 
 
 # Create your views here.
 
 # Class-Based Views
+
+# View for the student creation.
+class StudentCreateView(CreateView):
+    model = Student
+    fields = ['name','email','major']
+    template_name = 'portfolio_app/student_form.html'
+    success_url = reverse_lazy('student-list')
 
 # View for a student list that connects it to the student_list.html file.
 class StudentListView(ListView):

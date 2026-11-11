@@ -4,6 +4,10 @@
 
 <h2>Active Student Portfolios</h2>
 
+<a href="{% url 'student-list' %}">
+    Student List
+</a>
+
 <ul>
     {% for portfolio in active_portfolios %}
     <li>
