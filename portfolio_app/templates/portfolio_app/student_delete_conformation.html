@@ -1,0 +1,30 @@
+{% extends "portfolio_app/base_template.html" %}
+
+{% block content %}
+
+<style>
+  .fake-input {
+    display: inline-block;
+    width: 250px;
+    padding: 6px 6px;
+    border: 1px solid #767676;
+    border-radius: 3px;
+    background-color: #fff;
+    color: #000000;
+    font-family: sans-serif;
+    font-size: 14px;
+  }
+</style>
+
+<h2>Delete</h2>
+
+<form method="post",>
+    {% csrf_token%}
+    <p>Are you sure you want to delete the student: "{{ student.name }}"?</p>
+    {{ form.as_p}}
+    <input type ="submit" value = "Confirm">
+    <a href="{% url 'student-detail' student.pk %}" class="fake-input">Cancel</a>
+
+</form>
+
+{% endblock %}
