@@ -9,6 +9,7 @@ from .models import Portfolio, Student, Project
 
 # Class-Based Views
 
+# Student Views
 # View for the student creation.
 class StudentCreateView(CreateView):
     model = Student
@@ -24,7 +25,6 @@ class StudentUpdateView(UpdateView):
 
     def get_success_url(self):
         return reverse('student-detail', kwargs={'pk':self.object.pk})
-    
 
 # View for student delete
 class StudentDeleteView(DeleteView):
@@ -44,6 +44,18 @@ class StudentDetailView(DetailView):
     template_name = 'portfolio_app/student_detail.html'
     context_object_name = 'student'
 
+#Portfolio Views
+#View for creating a portfolio
+class PortfolioCreateView(CreateView):
+    model = Portfolio
+    fields = ['student','title','contact_email','about','is_active']
+    template_name = 'portfolio_app/portfolio_create.html'
+
+    success_url = reverse_lazy('index')
+    #def get_success_url(self):
+        #return reverse('portfolio-detail', kwargs={'pk':self.object.student_id})
+
+
 # View for detailed portfolio information that connects to the portfolio_detail.html file. 
 class PortfolioDetailView(DetailView):
     model = Portfolio
@@ -52,9 +64,8 @@ class PortfolioDetailView(DetailView):
 
     # I added this so I could change the url to use the student id instead of the portfolio id.
     # This makes it more organized and look nicer. It's safe because it is a one-to-one relationship.
-    def get_object(self, queryset=None):
-        return get_object_or_404(Portfolio, student_id=self.kwargs.get('student_id'))
-
+    #def get_object(self, queryset=None):
+       # return get_object_or_404(Portfolio, student_id=self.kwargs.get('student_id'))
 
 
 # Function-Based Views

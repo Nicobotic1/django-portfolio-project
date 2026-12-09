@@ -11,7 +11,7 @@
 <ul>
     {% for portfolio in active_portfolios %}
     <li>
-        <a href="{% url 'portfolio-detail' portfolio.student_id %}">
+        <a href="{% url 'portfolio-detail' portfolio.pk %}">
             {{ portfolio.title }}
         </a>
     </li>
